@@ -37,40 +37,7 @@ public class ClipboardService(UndoRedoController undoRedo)
         foreach (var s in Shapes) s.IsMoveSelected = false;
         foreach (var s in loadedShapes) s.IsMoveSelected = true;
 
-        foreach (var shape in loadedShapes) Shapes.Add(shape);
-        foreach (var line in loadedLines) Lines.Add(line);
-
-        //var shapes = diagram.Shapes;
-        //var lines = diagram.Lines;
-
-        //// Change numbers for shapes if necessary and move them a little.
-        //foreach (var s in shapes)
-        //    if (Shapes.Any(x => x.Number == s.Number))
-        //    {
-        //        var oldNumber = s.Number;
-        //        s.Number == ShapeViewModel.
-        //        s.X += 50;
-        //        s.Y += 50;
-
-        //        // change referenced number for lines.
-        //        foreach (var l in lines.Where(x => x.FromNumber == oldNumber))
-        //            l.FromNumber = s.Number;
-        //        foreach (var l in lines.Where(x => x.ToNumber == oldNumber))
-        //            l.ToNumber = s.Number;
-        //    }
-
-        //// Add shapes and lines (TODO: Should use undo/redo command).
-        ////undoRedoController.AddAndExecute(new AddShapeCommand(Shapes, new CircleViewModel(new Circle())));
-        ////undoRedoController.AddAndExecute(new AddLineCommand(Lines, lineToAdd));
-        //shapes.ForEach(s => Shapes.Add(s is Circle ? new CircleViewModel(s) { IsMoveSelected = true } : new SquareViewModel(s) { IsMoveSelected = true }));
-        //lines.ForEach(l => Lines.Add(new LineViewModel(l)));
-
-        //// Reconstruct object graph.
-        //foreach (LineViewModel line in Lines)
-        //{
-        //    line.From = Shapes.Single(s => s.Number == line.Line.FromNumber);
-        //    line.To = Shapes.Single(s => s.Number == line.Line.ToNumber);
-        //}
+        undoRedo.AddAndExecute(new AddShapesCommand(Shapes, Lines, loadedShapes.ToList(), loadedLines.ToList()));
     }
 
     // Returns null if the text is not a diagram, since the clipboard can contain anything.
