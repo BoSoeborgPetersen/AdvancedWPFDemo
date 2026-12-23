@@ -9,6 +9,11 @@
              d:DesignHeight="100" d:DesignWidth="100">
     <Grid>
         <Line Stroke="Red" X1="{Binding From.CanvasCenter.X}" Y1="{Binding From.CanvasCenter.Y}" X2="{Binding To.CanvasCenter.X}" Y2="{Binding To.CanvasCenter.Y}" StrokeThickness="10" StrokeDashArray="{Binding DashLength}"/>
-        <TextBox HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Label}"/>
+        <Canvas>
+            <!-- The negative margin is half the size, so the text is centered on the middle of the line. -->
+            <Grid Canvas.Left="{Binding Center.X}" Canvas.Top="{Binding Center.Y}" Width="200" Height="40" Margin="-100,-20">
+                <TextBox HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Label}"/>
+            </Grid>
+        </Canvas>
     </Grid>
 </UserControl>
