@@ -3,10 +3,10 @@
 public partial class LineViewModel : ObservableObject
 {
     [ObservableProperty]
-    ShapeViewModel from;
+    public partial ShapeViewModel From { get; set; }
     [ObservableProperty]
-    ShapeViewModel to;
+    public partial ShapeViewModel To { get; set; }
     [ObservableProperty]
-    string label;
+    public partial string Label { get; set; }
     public virtual DoubleCollection DashLength => [1, 0];
 }

@@ -13,7 +13,7 @@ public partial class SidePanelViewModel(StateService state, UndoRedoController u
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RemoveShapeCommand))]
-    ShapeViewModel selectedShape;
+    public partial ShapeViewModel SelectedShape { get; set; }
 
     [RelayCommand(CanExecute = nameof(CanRemoveShape))]
     void RemoveShape() => undoRedo.AddAndExecute(new RemoveShapesCommand(Shapes, Lines, [SelectedShape], Lines.Where(l => SelectedShape.Number == l.From.Number || SelectedShape.Number == l.To.Number).ToList()));
@@ -27,7 +27,7 @@ public partial class SidePanelViewModel(StateService state, UndoRedoController u
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RemoveLineCommand))]
-    LineViewModel selectedLine;
+    public partial LineViewModel SelectedLine { get; set; }
 
     [RelayCommand(CanExecute = nameof(CanRemoveLine))]
     void RemoveLine() => undoRedo.AddAndExecute(new RemoveLinesCommand(Lines, [SelectedLine]));

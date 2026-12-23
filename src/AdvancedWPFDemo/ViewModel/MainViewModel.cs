@@ -32,7 +32,7 @@ public partial class MainViewModel(ClipboardService clipboard, StateService stat
     [RelayCommand] void Exit() => Application.Current.Shutdown();
 
     [ObservableProperty]
-    Rect selectionBox;
+    public partial Rect SelectionBox { get; set; }
 
     [RelayCommand] void MouseDown(MouseButtonEventArgs e) => selectionBoxService.CanvasMouseDown(e);
     [RelayCommand] void MouseMove(MouseEventArgs e) => SelectionBox = selectionBoxService.CanvasMouseMove(e);
