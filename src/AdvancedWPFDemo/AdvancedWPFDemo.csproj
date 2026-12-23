@@ -16,7 +16,6 @@
 		<Using Include="AdvancedWPFDemo.Service" />
 		<Using Include="AdvancedWPFDemo.UndoRedo" />
 		<Using Include="AdvancedWPFDemo.ViewModel" />
-		<Using Include="AutoMapper" />
 		<Using Include="CommunityToolkit.Mvvm.ComponentModel" />
 		<Using Include="CommunityToolkit.Mvvm.DependencyInjection" />
 		<Using Include="CommunityToolkit.Mvvm.Input" />
@@ -42,7 +41,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
 		<PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />

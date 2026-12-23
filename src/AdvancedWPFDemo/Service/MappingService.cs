@@ -1,6 +1,6 @@
 ﻿namespace AdvancedWPFDemo.Service;
 
-public class MappingService() // TODO: Switch to AutoMapper
+public class MappingService()
 {
     public static Diagram Map(IList<ShapeViewModel> shapes, IList<LineViewModel> lines) => new(
         shapes.Select<ShapeViewModel, Shape>(s => s is SquareViewModel ?

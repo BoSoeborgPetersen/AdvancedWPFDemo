@@ -8,8 +8,6 @@ public partial class App : Application
             new ServiceCollection()
                 .AddSingleton<Repository>()
 
-                //.AddAutoMapper(typeof(App))
-
                 .AddSingleton<ClipboardService>()
                 .AddSingleton<MappingService>()
                 .AddSingleton<MouseService>()
