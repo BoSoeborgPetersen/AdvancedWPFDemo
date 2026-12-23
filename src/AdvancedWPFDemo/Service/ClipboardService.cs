@@ -22,14 +22,20 @@ public class ClipboardService(UndoRedoController undoRedo)
         Clipboard.SetText(JsonSerializer.Serialize(diagram));
     }
 
-    public void Paste(ObservableCollection<ShapeViewModel> Shapes, ObservableCollection<LineViewModel> Lines) // TODO: Nudge shapes by changing positions.
+    public void Paste(ObservableCollection<ShapeViewModel> Shapes, ObservableCollection<LineViewModel> Lines)
     {
-        // Unselect existing shapes.
-        foreach (var s in Shapes)
-            s.IsMoveSelected = false;
+        var diagram = ParseDiagram(Clipboard.GetText());
+        if (diagram == null) return;
 
-        var diagram = JsonSerializer.Deserialize<Diagram>(Clipboard.GetText());
         var (loadedShapes, loadedLines) = MappingService.Unmap(diagram, keepNumbers: false);
+
+        // Move the pasted shapes until they do not cover existing shapes.
+        while (loadedShapes.Any(l => Shapes.Any(s => (s.Position - l.Position).Length < 10)))
+            foreach (var shape in loadedShapes) shape.Position += new Vector(50, 50);
+
+        // Select the pasted shapes instead of the existing shapes, so they can be moved together.
+        foreach (var s in Shapes) s.IsMoveSelected = false;
+        foreach (var s in loadedShapes) s.IsMoveSelected = true;
 
         foreach (var shape in loadedShapes) Shapes.Add(shape);
         foreach (var line in loadedLines) Lines.Add(line);
@@ -65,5 +71,19 @@ public class ClipboardService(UndoRedoController undoRedo)
         //    line.From = Shapes.Single(s => s.Number == line.Line.FromNumber);
         //    line.To = Shapes.Single(s => s.Number == line.Line.ToNumber);
         //}
+    }
+
+    // Returns null if the text is not a diagram, since the clipboard can contain anything.
+    static Diagram ParseDiagram(string text)
+    {
+        try
+        {
+            var diagram = JsonSerializer.Deserialize<Diagram>(text);
+            return diagram?.Shapes != null && diagram.Lines != null ? diagram : null;
+        }
+        catch (Exception e) when (e is JsonException or NotSupportedException)
+        {
+            return null;
+        }
     }
 }
