@@ -1,7 +1,7 @@
-# 02350AdvancedDemo
+# AdvancedWPFDemo
 Demo for DTU (Technical University of Denmark) course 02350.
 
-Shows how to create a UML Editor in WPF, with advanced features (and probably bugs). It builds on [02350Demo](https://github.com/BoSoeborgPetersen/02350Demo).
+The Advanced WPF Demo shows how to create a UML Editor (with advanced features, and probably bugs). It builds on the [WPF Demo](https://github.com/BoSoeborgPetersen/WPFDemo).
 
 ## Credits
 Icons provided by http://www.visualpharm.com
@@ -9,12 +9,12 @@ Icons provided by http://www.visualpharm.com
 WPF Themes provided by https://wpfthemes.codeplex.com/
 
 ## Older versions
-Earlier versions of this demo used to live in separate repositories. They are kept here as branches:
+The current version uses .NET 8. Earlier versions are part of this repository's history:
 
-| Branch | .NET version | Originally from |
-|---|---|---|
-| [`archive/02350-Demo-net48`](https://github.com/BoSoeborgPetersen/02350AdvancedDemo/tree/archive/02350-Demo-net48) | .NET Framework 4.8 | `02350AdvancedDemo` folder of the `02350-Demo` repository |
-| [`archive/AdvancedWPFDemo-net46`](https://github.com/BoSoeborgPetersen/02350AdvancedDemo/tree/archive/AdvancedWPFDemo-net46) | .NET Framework 4.6 | `AdvancedWPFDemo` repository |
+| Version | Code |
+|---|---|
+| .NET Framework 4.8 | [`e16505c`](https://github.com/BoSoeborgPetersen/AdvancedWPFDemo/tree/e16505cbd4d2e032d69bb4e2e5248af2befb1807) |
+| .NET Framework 4.6 | [`fa16c5b`](https://github.com/BoSoeborgPetersen/AdvancedWPFDemo/tree/fa16c5b784f62d45bbf066adba648f8614360e50) |
 
 ## License
 [MIT](LICENSE)
