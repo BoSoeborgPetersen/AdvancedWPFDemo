@@ -2,9 +2,4 @@
 
 [JsonDerivedType(typeof(Circle), nameof(Circle))]
 [JsonDerivedType(typeof(Square), nameof(Square))]
-public abstract record Shape(Point Position, Size Size, List<string> Data)
-{
-    static int counter;
-
-    public int Number { get; } = ++counter;
-}
+public abstract record Shape(int Number, Point Position, Size Size, List<string> Data);

@@ -20,6 +20,7 @@ public abstract partial class ShapeViewModel : ObservableRecipient, IRecipient<I
 
     [ObservableProperty]
     public partial int Number { get; set; } = ++counter;
+    partial void OnNumberChanged(int value) => counter = Math.Max(counter, value); // Avoid reusing the number of a loaded shape.
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanvasCenter))]

@@ -1,3 +1,3 @@
 ﻿namespace AdvancedWPFDemo.Model;
 
-public record Square(Point Position, Size Size, List<string> Data) : Shape(Position, Size, Data);
+public record Square(int Number, Point Position, Size Size, List<string> Data) : Shape(Number, Position, Size, Data);

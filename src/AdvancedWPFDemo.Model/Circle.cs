@@ -1,3 +1,3 @@
 ﻿namespace AdvancedWPFDemo.Model;
 
-public record Circle(Point Position, Size Size, List<string> Data) : Shape(Position, Size, Data);
+public record Circle(int Number, Point Position, Size Size, List<string> Data) : Shape(Number, Position, Size, Data);

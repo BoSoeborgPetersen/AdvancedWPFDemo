@@ -15,21 +15,21 @@ public class ClipboardService(UndoRedoController undoRedo)
     public void Copy(ObservableCollection<ShapeViewModel> shapes, ObservableCollection<LineViewModel> lines)
     {
         var selectedShapes = shapes.Where(x => x.IsMoveSelected).ToList();
-        var selectedLines = lines.Where(x => x.From.IsMoveSelected || x.To.IsMoveSelected).ToList();
+        var selectedLines = lines.Where(x => x.From.IsMoveSelected && x.To.IsMoveSelected).ToList();
 
         Diagram diagram = MappingService.Map(selectedShapes, selectedLines);
 
         Clipboard.SetText(JsonSerializer.Serialize(diagram));
     }
 
-    public void Paste(ObservableCollection<ShapeViewModel> Shapes, ObservableCollection<LineViewModel> Lines) // TODO: Reconstruct with new shape numbers. // TODO: Nudge shapes by changing positions.
+    public void Paste(ObservableCollection<ShapeViewModel> Shapes, ObservableCollection<LineViewModel> Lines) // TODO: Nudge shapes by changing positions.
     {
         // Unselect existing shapes.
         foreach (var s in Shapes)
             s.IsMoveSelected = false;
 
         var diagram = JsonSerializer.Deserialize<Diagram>(Clipboard.GetText());
-        var (loadedShapes, loadedLines) = MappingService.Unmap(diagram);
+        var (loadedShapes, loadedLines) = MappingService.Unmap(diagram, keepNumbers: false);
 
         foreach (var shape in loadedShapes) Shapes.Add(shape);
         foreach (var line in loadedLines) Lines.Add(line);
