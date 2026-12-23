@@ -9,7 +9,7 @@ Icons provided by http://www.visualpharm.com
 WPF Themes provided by https://wpfthemes.codeplex.com/
 
 ## Older versions
-The current version uses .NET 8. Earlier versions are part of this repository's history:
+The current version uses .NET 11. Earlier versions are part of this repository's history:
 
 | Version | Code |
 |---|---|

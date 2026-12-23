@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AdvancedWPFDemo.Model/AdvancedWPFDemo.Model.csproj" />
+  <Project Path="AdvancedWPFDemo/AdvancedWPFDemo.csproj" />
+</Solution>
